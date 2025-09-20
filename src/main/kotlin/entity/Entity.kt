@@ -9,16 +9,16 @@ data class Employee(
     val position: EmployeePosition,
 )
 
-enum class EmployeeStatus { FULL_TIME, PART_TIME, CONTRACTOR }
+data class EmployeeStatus(val name: String)
 
-enum class EmployeeLevel { JUNIOR, MID, SENIOR, LEAD }
+data class EmployeeLevel(val name: String)
 
-enum class EmployeePosition { ENGINEER, MANAGER, DIRECTOR, VP, C_LEVEL }
+data class EmployeePosition(val name: String)
 
-enum class AttendanceStatus { ATTENDANCE, LATE, LEAVE }
+enum class AttendanceStatus { PRESENT, PAID_LEAVE, UNPAID_LEAVE }
 
 data class Attendance(
-    val uuid: String,
+    val employeeUuid: String,
     val date: String,
     val status: AttendanceStatus
 )
@@ -27,7 +27,6 @@ data class DailySalary(
     val base: Int,
     val bonus: Int,
     val deductions: Int,
-    val status: EmployeeStatus,
     val level: EmployeeLevel,
     val position: EmployeePosition,
 )
