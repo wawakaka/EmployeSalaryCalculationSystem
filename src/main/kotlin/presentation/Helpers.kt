@@ -1,5 +1,6 @@
 package io.github.wawakaka.presentation
 
+import io.github.wawakaka.employees
 import io.github.wawakaka.entity.AttendanceStatus
 import io.github.wawakaka.entity.Employee
 import io.github.wawakaka.entity.EmployeeLevel
@@ -127,3 +128,74 @@ fun promptAttendanceStatus(): AttendanceStatus {
 
 fun fmtEmployee(e: Employee): String =
     "[${e.uuid}] ${e.name}, age=${e.age}, status=${e.status.name}, level=${e.level.name}, position=${e.position.name}"
+
+fun selectEmployeeUuid(): String? {
+    if (employees.isEmpty()) {
+        println("No employees available.")
+        return null
+    }
+    println("Select employee:")
+    employees.forEachIndexed { index, e ->
+        println("${index + 1}. ${e.name} (${e.uuid})")
+    }
+    println("0. Cancel")
+    while (true) {
+        print("Enter number [0-${employees.size}]: ")
+        val choice = readLine()?.trim()?.toIntOrNull()
+        when {
+            choice == null -> println("Invalid input.")
+            choice == 0 -> return null
+            choice in 1..employees.size -> return employees[choice!! - 1].uuid
+            else -> println("Please enter a number between 0 and ${employees.size}.")
+        }
+    }
+}
+
+fun <T> pickFromList(title: String, items: List<T>): T? {
+    if (items.isEmpty()) {
+        println("No items available.")
+        return null
+    }
+    println(title)
+    items.forEachIndexed { idx, item -> println("${idx + 1}. $item") }
+    println("0. Cancel")
+    while (true) {
+        print("Enter number [0-${items.size}]: ")
+        val choice = readLine()?.trim()?.toIntOrNull()
+        when {
+            choice == null -> println("Invalid input.")
+            choice == 0 -> return null
+            choice in 1..items.size -> return items[choice!! - 1]
+            else -> println("Please enter a number between 0 and ${items.size}.")
+        }
+    }
+}
+
+fun <T> printlnList(title: String, list: List<T>) {
+    println("=== $title ===")
+    if (list.isEmpty()) {
+        println("No data.")
+        return
+    }
+    list.forEach { println(it) }
+}
+
+fun promptInt(prompt: String, min: Int? = null, max: Int? = null): Int? {
+    while (true) {
+        print(prompt)
+        val num = readLine()?.trim()?.toIntOrNull()
+        if (num == null) {
+            println("Please enter a valid number.")
+            continue
+        }
+        if (min != null && num < min) {
+            println("Value must be >= $min.")
+            continue
+        }
+        if (max != null && num > max) {
+            println("Value must be <= $max.")
+            continue
+        }
+        return num
+    }
+}
